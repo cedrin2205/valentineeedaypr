@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Neue', cursive;
+    }
+
+    body {
+      background: #ffccdd;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      border: 5px solid #ff69b4;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff1493;
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+      text-transform: uppercase;
+      animation: shake 0.5s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    h2 {
+      color: #ff69b4;
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    p {
+      color: #333;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-weight: bold;
+    }
+
+    .meme-img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border: 3px solid #ff69b4;
+      border-radius: 10px;
+      margin: 20px auto;
+      display: block;
+      background: #f0f0f0;
+      padding: 10px;
+    }
+
+    .slide {
+      display: none;
+      animation: slideIn 0.5s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { 
+        opacity: 0; 
+        transform: scale(0.8) rotate(-5deg);
+      }
+      to { 
+        opacity: 1; 
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 15px 35px;
+      border: 3px solid #333;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+
+    .next-btn {
+      background: #ff69b4;
+      color: white;
+    }
+
+    .next-btn:hover {
+      background: #ff1493;
+      transform: scale(1.1);
+    }
+
+    .yes-btn {
+      background: #00ff00;
+      color: #333;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .yes-btn:hover {
+      background: #00cc00;
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .no-btn {
+      background: #ff0000;
+      color: white;
+      position: relative;
+      transition: all 0.1s;
+    }
+
+    .meme-text {
+      background: yellow;
+      border: 3px solid #333;
+      padding: 15px;
+      margin: 20px 0;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #333;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+
+    .emoji-rain {
+      position: fixed;
+      font-size: 30px;
+      animation: fall 3s linear forwards;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Image Bubble - Circular style */
+    .image-bubble {
+      position: fixed;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 5px solid #ff69b4;
+      overflow: hidden;
+      animation: bubbleUp 2s ease-out forwards;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      background: white;
+    }
+
+    .image-bubble img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes bubbleUp {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+      50% {
+        transform: translateY(-100px) scale(1.1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150px) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Comment Bubble - Chat style */
+    .comment-bubble {
+      position: fixed;
+      background: white;
+      border: 3px solid #ff69b4;
+      border-radius: 15px;
+      padding: 10px;
+      animation: commentUp 2.5s ease-out forwards;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      max-width: 150px;
+    }
+
+    .comment-bubble img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .comment-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 20px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #ff69b4;
+    }
+
+    @keyframes commentUp {
+      0% {
+        transform: translateY(0) scale(0.3);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-200px) scale(1);
+        opacity: 0;
+      }
+    }
+
+    .dramatic-text {
+      font-size: 1.5rem;
+      color: #ff0000;
+      font-weight: bold;
+      margin: 15px 0;
+      animation: blink 0.5s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+      p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <h1>🚨 ATTENTION LILY 🚨</h1>
+      <div class="meme-text">
+        THIS IS NOT A DRILL!!!
+      </div>
+      <svg class="meme-img" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#f0f0f0" width="400" height="300"/>
+        <circle cx="200" cy="150" r="80" fill="#ff9933"/>
+        <ellipse cx="175" cy="130" rx="25" ry="35" fill="white"/>
+        <ellipse cx="225" cy="130" rx="25" ry="35" fill="white"/>
+        <circle cx="175" cy="135" r="15" fill="black"/>
+        <circle cx="225" cy="135" r="15" fill="black"/>
+        <circle cx="180" cy="130" r="5" fill="white"/>
+        <circle cx="230" cy="130" r="5" fill="white"/>
+        <ellipse cx="200" cy="170" rx="15" ry="20" fill="black"/>
+        <path d="M 140 100 L 120 60 L 160 90 Z" fill="#ff9933"/>
+        <path d="M 260 100 L 280 60 L 240 90 Z" fill="#ff9933"/>
+        <line x1="120" y1="150" x2="80" y2="145" stroke="black" stroke-width="2"/>
+        <line x1="120" y1="160" x2="80" y2="165" stroke="black" stroke-width="2"/>
+        <line x1="280" y1="150" x2="320" y2="145" stroke="black" stroke-width="2"/>
+        <line x1="280" y1="160" x2="320" y2="165" stroke="black" stroke-width="2"/>
+        <text x="200" y="250" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">ME MAKING THIS</text>
+        <text x="200" y="280" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">FOR YOU! 😻</text>
+      </svg>
+      <p>I made something SUPER IMPORTANT for you!!!</p>
+      <button class="next-btn">NEXT ➜</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <h2>WHY YOU'RE AMAZING 🌟</h2>
+      <svg class="meme-img" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#f0f0f0" width="400" height="300"/>
+        <ellipse cx="200" cy="160" rx="90" ry="70" fill="#d4a574"/>
+        <ellipse cx="130" cy="130" rx="30" ry="50" fill="#b8936a"/>
+        <ellipse cx="270" cy="130" rx="30" ry="50" fill="#b8936a"/>
+        <circle cx="175" cy="145" r="12" fill="black"/>
+        <circle cx="225" cy="145" r="12" fill="black"/>
+        <circle cx="178" cy="142" r="4" fill="white"/>
+        <circle cx="228" cy="142" r="4" fill="white"/>
+        <ellipse cx="200" cy="170" rx="12" ry="10" fill="black"/>
+        <path d="M 170 180 Q 200 200 230 180" stroke="black" stroke-width="3" fill="none"/>
+        <ellipse cx="200" cy="195" rx="20" ry="15" fill="#ff69b4"/>
+        <text x="200" y="250" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">ME WHEN LILY</text>
+        <text x="200" y="275" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">EXISTS 🐕💕</text>
+      </svg>
+      <div class="meme-text">
+        You make EVERY day better!!!
+      </div>
+      <p>Literally can't stop thinking about you! 😍</p>
+      <button class="next-btn">NEXT ➜</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <h2>OUR VALENTINE PLAN 💝</h2>
+      <svg class="meme-img" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#f0f0f0" width="400" height="300"/>
+        <circle cx="200" cy="150" r="75" fill="#gray"/>
+        <ellipse cx="175" cy="135" rx="20" ry="15" fill="white"/>
+        <ellipse cx="225" cy="135" rx="20" ry="15" fill="white"/>
+        <circle cx="178" cy="135" r="8" fill="black"/>
+        <circle cx="228" cy="135" r="8" fill="black"/>
+        <path d="M 180 165 Q 200 170 220 165" stroke="black" stroke-width="3" fill="none"/>
+        <path d="M 145 95 L 130 65 L 165 85 Z" fill="#gray"/>
+        <path d="M 255 95 L 270 65 L 235 85 Z" fill="#gray"/>
+        <circle cx="160" cy="200" r="20" fill="#gray"/>
+        <circle cx="240" cy="200" r="20" fill="#gray"/>
+        <text x="200" y="250" font-size="18" font-weight="bold" text-anchor="middle" fill="#333">PLANNING THE PERFECT</text>
+        <text x="200" y="275" font-size="18" font-weight="bold" text-anchor="middle" fill="#333">DATE 😼💕</text>
+      </svg>
+      <div class="meme-text">
+        THE PLAN:
+      </div>
+      <p>
+        🎮 Minecraft or Roblox date na uyyy<br>
+        🍕 Order GRAB food mweehheehe (sanaol may erap)<br>
+        🍕 Magluto ng spag ako at ikaw carbo<br>
+        🎬 Movie night ano ano ito na<br>
+        📸 Take pics in game ughh 🥰
+      </p>
+      <button class="next-btn">NEXT ➜</button>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <h2>MOVIE NIGHT PICKS ONLY FOR US 🎬</h2>
+      <svg class="meme-img" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#f0f0f0" width="400" height="300"/>
+        <circle cx="200" cy="140" r="65" fill="#ff9933"/>
+        <ellipse cx="180" cy="130" rx="18" ry="22" fill="white"/>
+        <ellipse cx="220" cy="130" rx="18" ry="22" fill="white"/>
+        <circle cx="180" cy="133" r="10" fill="black"/>
+        <circle cx="220" cy="133" r="10" fill="black"/>
+        <circle cx="183" cy="130" r="3" fill="white"/>
+        <circle cx="223" cy="130" r="3" fill="white"/>
+        <path d="M 185 155 Q 200 165 215 155" stroke="black" stroke-width="2" fill="none"/>
+        <path d="M 150 95 L 135 65 L 165 85 Z" fill="#ff9933"/>
+        <path d="M 250 95 L 265 65 L 235 85 Z" fill="#ff9933"/>
+        <rect x="170" y="190" width="60" height="50" fill="#ff0000" stroke="#990000" stroke-width="2"/>
+        <text x="200" y="220" font-size="16" font-weight="bold" text-anchor="middle" fill="white">🍿</text>
+        <circle cx="185" cy="185" r="6" fill="#fffacd"/>
+        <circle cx="200" cy="180" r="7" fill="#fffacd"/>
+        <circle cx="215" cy="185" r="6" fill="#fffacd"/>
+        <circle cx="195" cy="175" r="5" fill="#fffacd"/>
+        <text x="200" y="260" font-size="18" font-weight="bold" text-anchor="middle" fill="#333">READY FOR</text>
+        <text x="200" y="283" font-size="18" font-weight="bold" text-anchor="middle" fill="#333">MOVIE NIGHT!!! 😻🎬</text>
+      </svg>
+      <div class="meme-text">
+        PICK A MOVIE LILY!!!
+      </div>
+      <p style="font-size: 1.1rem; text-align: left; max-width: 500px; margin: 20px auto;">
+        🎬 <strong>The Notebook</strong> (rewatch!)<br>
+        🎬 <strong>Your Name</strong> (rewatch!)<br>
+        🎬 <strong>Spirited Away</strong> (Ghibli)<br>
+        🎬 <strong>Howl's Moving Castle</strong> (Ghibli)<br>
+        🎬 <strong>Kimi no Na wa</strong> (Your Name)<br>
+        🎬 <strong>Weathering With You</strong><br>
+        🎬 <strong>A Whisker Away</strong><br>
+        🎬 <strong>OR YOUR CHOICE!!!!</strong> 💕
+      </p>
+      <button class="next-btn">NEXT ➜</button>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <h2>REAL TALK lang LILY 💖</h2>
+      <svg class="meme-img" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#f0f0f0" width="400" height="300"/>
+        <ellipse cx="200" cy="150" rx="85" ry="75" fill="#f4d9b0"/>
+        <ellipse cx="135" cy="125" rx="28" ry="55" fill="#d4b890"/>
+        <ellipse cx="265" cy="125" rx="28" ry="55" fill="#d4b890"/>
+        <path d="M 165 135 Q 175 125 185 135" stroke="black" stroke-width="3" fill="none"/>
+        <path d="M 215 135 Q 225 125 235 135" stroke="black" stroke-width="3" fill="none"/>
+        <circle cx="165" cy="145" r="5" fill="#00bfff"/>
+        <circle cx="235" cy="145" r="5" fill="#00bfff"/>
+        <circle cx="163" cy="155" r="4" fill="#00bfff"/>
+        <circle cx="237" cy="155" r="4" fill="#00bfff"/>
+        <path d="M 165 175 Q 200 195 235 175" stroke="black" stroke-width="3" fill="none"/>
+        <text x="200" y="250" font-size="18" font-weight="bold" text-anchor="middle" fill="#333">ME THINKING</text>
+        <text x="200" y="275" font-size="18" font-weight="bold" text-anchor="middle" fill="#333">ABOUT US 😭💕</text>
+      </svg>
+      <div class="meme-text">
+        I PROMISE TO ALWAYS:
+      </div>
+      <p>
+        ✨ Choose you<br>
+        ✨ Support you sa lahat<br>
+        ✨ Make you feel loved and loveable and beautiful<br>
+        ✨ Be your one of a kind man pogi masipag💖
+      </p>
+      <button class="next-btn">NEXT ➜</button>
+    </div>
+
+    <!-- Slide 6 (Final) -->
+    <div class="slide">
+      <h1>🚨 Very Important question sagutin mo na 🚨</h1>
+      <svg class="meme-img" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#f0f0f0" width="400" height="300"/>
+        <circle cx="200" cy="150" r="70" fill="#ffa500"/>
+        <ellipse cx="175" cy="140" rx="22" ry="28" fill="white"/>
+        <ellipse cx="225" cy="140" rx="22" ry="28" fill="white"/>
+        <circle cx="175" cy="145" r="14" fill="black"/>
+        <circle cx="225" cy="145" r="14" fill="black"/>
+        <circle cx="179" cy="141" r="5" fill="white"/>
+        <circle cx="229" cy="141" r="5" fill="white"/>
+        <ellipse cx="200" cy="170" rx="8" ry="5" fill="black"/>
+        <path d="M 145 100 L 130 70 L 160 90 Z" fill="#ffa500"/>
+        <path d="M 255 100 L 270 70 L 240 90 Z" fill="#ffa500"/>
+        <text x="140" y="120" font-size="30">💕</text>
+        <text x="240" y="110" font-size="25">💖</text>
+        <text x="160" y="210" font-size="25">💗</text>
+        <text x="230" y="200" font-size="28">💝</text>
+        <text x="200" y="250" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">PLZ SAY YES</text>
+        <text x="200" y="275" font-size="18" font-weight="bold" text-anchor="middle" fill="#333">I'M NERVOUS 🥺</text>
+      </svg>
+      
+      <div class="dramatic-text">
+        ⚠️ WILL YOU BE MY VALENTINE LILY?! ⚠️
+      </div>
+      
+      <p style="font-size: 1.4rem;">
+        Magiging super saya ako kaya sige na please! 🥺💖
+        kapag nag no ka masisira lahat ng plano
+      </p>
+
+      <div class="buttons">
+        <button class="yes-btn">YES!!! 💕</button>
+        <button class="no-btn">No 😢</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ============================================
+       IMAGE CONFIGURATION
+       ============================================
+       Replace these filenames with your actual image files.
+       Put your images in the same folder as this HTML file.
+    */
+    
+    const IMAGE_CONFIG = {
+      // Images for each slide's NEXT button (slides 1-5)
+      nextButton: [
+        'slide.jpg',    // Image for slide 1 next button
+        'slide.jpg',    // Image for slide 2 next button
+        'slide.jpg',    // Image for slide 3 next button
+        'slide.jpg',    // Image for slide 4 next button
+        'slide.jpg'     // Image for slide 5 next button
+      ],
+      
+      // Images for YES button (will show multiple when clicked)
+      yesButton: [
+        'slide.jpg',
+        'slide.jpg',
+        'slide.jpg'
+      ],
+      
+      // Images for NO button (when it runs away)
+      noButton: [
+        'no1.jpg',
+        'no2.jpg',
+        'no3.jpg',
+        'no4.jpg',
+        'no5.jpg'
+      ]
+    };
+
+    /* ============================================
+       BUBBLE CREATION FUNCTIONS
+       ============================================ */
+    
+    // Create circular bubble that floats up
+    function createImageBubble(imageSrc, x, y) {
+      const bubble = document.createElement('div');
+      bubble.className = 'image-bubble';
+      bubble.style.left = x + 'px';
+      bubble.style.top = y + 'px';
+      
+      const img = document.createElement('img');
+      img.src = imageSrc;
+      img.alt = 'reaction';
+      
+      // Handle image load error (silently - image just won't show)
+      img.onerror = function() {
+        console.log('Image not found: ' + imageSrc);
+        bubble.remove();
+      };
+      
+      bubble.appendChild(img);
+      document.body.appendChild(bubble);
+      
+      setTimeout(() => {
+        bubble.remove();
+      }, 2000);
+    }
+
+    // Create comment-style bubble that floats up
+    function createCommentBubble(imageSrc, x, y) {
+      const bubble = document.createElement('div');
+      bubble.className = 'comment-bubble';
+      bubble.style.left = x + 'px';
+      bubble.style.top = y + 'px';
+      
+      const img = document.createElement('img');
+      img.src = imageSrc;
+      img.alt = 'reaction';
+      
+      // Handle image load error (silently - image just won't show)
+      img.onerror = function() {
+        console.log('Image not found: ' + imageSrc);
+        bubble.remove();
+      };
+      
+      bubble.appendChild(img);
+      document.body.appendChild(bubble);
+      
+      setTimeout(() => {
+        bubble.remove();
+      }, 2500);
+    }
+
+    // Create multiple random bubbles
+    function createMultipleBubbles(images, count = 3, style = 'bubble') {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const randomImage = images[Math.floor(Math.random() * images.length)];
+          const x = Math.random() * (window.innerWidth - 150);
+          const y = window.innerHeight - 100;
+          
+          if (style === 'comment') {
+            createCommentBubble(randomImage, x, y);
+          } else {
+            createImageBubble(randomImage, x, y);
+          }
+        }, i * 300);
+      }
+    }
+
+    /* ============================================
+       SLIDES NAVIGATION WITH IMAGE BUBBLES
+       ============================================ */
+    const slides = document.querySelectorAll('.slide');
+    const nextButtons = document.querySelectorAll('.next-btn');
+    let current = 0;
+
+    nextButtons.forEach((btn, index) => {
+      btn.addEventListener('click', (e) => {
+        // Create image bubble at button position
+        const rect = btn.getBoundingClientRect();
+        const x = rect.left + rect.width / 2 - 60; // Center the bubble
+        const y = rect.top;
+        
+        // Get image for this slide
+        if (IMAGE_CONFIG.nextButton[index]) {
+          createImageBubble(IMAGE_CONFIG.nextButton[index], x, y);
+        }
+        
+        // Navigate to next slide
+        slides[current].classList.remove('active');
+        current++;
+        slides[current].classList.add('active');
+      });
+    });
+
+    /* ============================================
+       NO BUTTON - EXTREME AVOIDANCE WITH IMAGES
+       ============================================ */
+    const noBtn = document.querySelector('.no-btn');
+
+    if (noBtn) {
+      noBtn.addEventListener('mouseenter', runAwayNo);
+      noBtn.addEventListener('click', runAwayNo);
+      
+      // Make it run away even before hovering when mouse gets close
+      document.addEventListener('mousemove', (e) => {
+        if (!noBtn) return;
+        const rect = noBtn.getBoundingClientRect();
+        const distance = Math.sqrt(
+          Math.pow(e.clientX - (rect.left + rect.width/2), 2) + 
+          Math.pow(e.clientY - (rect.top + rect.height/2), 2)
+        );
+        
+        if (distance < 100) {
+          runAwayNo();
+        }
+      });
+    }
+
+    function runAwayNo() {
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 300 - 150;
+      noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random() * 360}deg)`;
+      
+      // Create image bubble when NO button runs away
+      const rect = noBtn.getBoundingClientRect();
+      const bubbleX = rect.left + rect.width / 2 - 75;
+      const bubbleY = rect.top;
+      
+      if (IMAGE_CONFIG.noButton.length > 0) {
+        const randomNoImage = IMAGE_CONFIG.noButton[Math.floor(Math.random() * IMAGE_CONFIG.noButton.length)];
+        createCommentBubble(randomNoImage, bubbleX, bubbleY);
+      }
+      
+      // Random messages
+      const messages = [
+        "HEHEHEHHEHEHE 😹",
+        "Mali yan bf mo ako 🏃",
+        "GRabe oh ❌",
+        "ayoko 😼",
+        "ayoko ayoko ayoko 💕"
+      ];
+      noBtn.textContent = messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    /* ============================================
+       YES BUTTON - EPIC CELEBRATION WITH IMAGES
+       ============================================ */
+    const yesBtn = document.querySelector('.yes-btn');
+
+    if (yesBtn) {
+      yesBtn.addEventListener('click', () => {
+        // Create multiple image bubbles from YES images
+        if (IMAGE_CONFIG.yesButton.length > 0) {
+          createMultipleBubbles(IMAGE_CONFIG.yesButton, 5, 'bubble');
+        }
+        
+        celebrate();
+        
+        setTimeout(() => {
+          alert('🎉🎉🎉 YESSSS!!! I LOVE YOUUUUUUUU SO SO MUCH LILY!!! 💖💖💖\n\nBEST VALENTINE EVER!!! 😭💕🎊');
+        }, 500);
+      });
+    }
+
+    function celebrate() {
+      const emojis = ['💕', '💖', '💗', '💝', '💘', '❤️', '😻', '🥰', '😍', '🎉', '🎊', '✨', '🌟', '⭐'];
+      
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const emoji = document.createElement('div');
+          emoji.className = 'emoji-rain';
+          emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          emoji.style.left = Math.random() * 100 + 'vw';
+          emoji.style.animationDuration = (2 + Math.random() * 2) + 's';
+          document.body.appendChild(emoji);
+
+          setTimeout(() => emoji.remove(), 4000);
+        }, i * 30);
+      }
+      
+      // Change page background
+      document.body.style.background = 'linear-gradient(45deg, #ff69b4, #ffb6c1, #ffc0cb, #ff1493)';
+      document.body.style.backgroundSize = '400% 400%';
+      document.body.style.animation = 'gradient 3s ease infinite';
+      
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes gradient {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  </script>
+
+</body>
+</html>
